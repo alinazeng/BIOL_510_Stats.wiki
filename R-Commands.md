@@ -213,6 +213,6 @@ data$daily_dew_point_C <- fahrenheit.to.celsius(data$daily_dew_point_F)
 ### Using Dygraph package for fun								
 dygraph(temp2015, main = "Arnold Arboretum Daily Temperature, 2015", 								
         xlab = "Day of Year", ylab = "Temperature (\u00B0C)" )								
-> > too bad Idk how to export this kind of interactive plots other than to html								
-> > # at the moment I only know to take a screenshot of the html, which isnt helpful								
+> > too bad Idk how to export this kind of interactive plots other than to HTML								
+> > at the moment I only know to take a screenshot of the html, which isnt helpful								
 `webshot`("file:///C:/Users/alina/Downloads/temp2015_dygraph.html", "lala.png")								
