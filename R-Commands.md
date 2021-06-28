@@ -209,3 +209,25 @@
 > > too bad Idk how to export this kind of interactive plots other than to HTML								
 > > at the moment I only know to take a screenshot of the html, which isnt helpful								
     								
+
+### quantile														
+    datsummcl <-														
+    ddply(cl, c("Scientific_Names", "phase", "year", "id"),														
+        summarise,														
+        quant5 = quantile(doy, 0.05, na.rm=TRUE),														
+        quant50 = quantile(doy, 0.5, na.rm=TRUE),														
+        quant95 = quantile(doy, 0.95, na.rm=TRUE),														
+    )														
+														
+    datsummuncl <-														
+       ddply(uncl, c("Scientific_Names", "phase", "year", "id"),														
+        summarise,														
+        quant5 = quantile(doy, 0.05, na.rm=TRUE),														
+        quant50 = quantile(doy, 0.5, na.rm=TRUE),														
+        quant95 = quantile(doy, 0.95, na.rm=TRUE),														
+    )														
+														
+### merge														
+    dat <- merge(datsummcl, datsummuncl,														
+             by=c("Scientific_Names", "phase", "year", "id"),														
+             suffixes=c("clean", "unclean"), all.x=TRUE, all.y=TRUE)	
