@@ -1,1 +1,1 @@
-Welcome to the BIOL_510_Stats wiki!
+I take notes here on what commands I've learned.
